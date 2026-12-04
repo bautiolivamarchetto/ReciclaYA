@@ -1,5 +1,6 @@
 # ReciclaYA
 ReciclaYA invita a que la gente recicle más fácilmente
+
 ¿Como va a funcionar?:
 El primer paso para el usuario va a ser ingresar, poner que tipo de basura genera, si tiene ganas de reciclar y de qué ciudad es.
 Una vez listo esos pasos le va a dar la información de cual es el punto mas cercano de su ciudad para tirar sus residuos y reciclarlos
