@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c2d">
+  <title>ReciclaYA | Encuentra dónde reciclar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="ReciclaYA, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/ecologico.png') }}" alt="">
+        </span>
+        <span class="brand__name">Recicla<span>YA</span></span>
+      </a>
+      <span class="topbar__note"><span class="status-dot"></span> Una ciudad más limpia empieza acá</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__line"></span> Tu guía para reciclar mejor</p>
+          <h1>Lo que separás<br>puede <span>volver a empezar.</span></h1>
+          <p class="hero__description">Contanos qué residuos generás y encontrá puntos de reciclaje en tu ciudad.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img class="hero-art__image" src="{{ url_for('static', filename='img/back.jpg') }}" alt="">
+          <div class="hero-art__label"><span>♻</span> Un paso a la vez</div>
+        </div>
+        <div class="hero__index"><span>01</span><i></i><span>03</span></div>
+      </section>
+
+      <section class="content-grid">
+        <aside class="guide-panel">
+          <p class="eyebrow eyebrow--dark">Así de simple</p>
+          <h2>Tu próximo<br>paso verde.</h2>
+          <ol class="steps">
+            <li class="steps__item steps__item--active">
+              <span class="steps__number">01</span>
+              <span><strong>Contanos</strong><small>Qué residuos generás</small></span>
+            </li>
+            <li class="steps__item">
+              <span class="steps__number">02</span>
+              <span><strong>Elegí tu ciudad</strong><small>Buscamos en toda la ciudad</small></span>
+            </li>
+            <li class="steps__item">
+              <span class="steps__number">03</span>
+              <span><strong>Explorá los puntos</strong><small>Elegí dónde llevarlos</small></span>
+            </li>
+          </ol>
+          <div class="guide-panel__footer">
+            <img src="{{ url_for('static', filename='img/image-removebg-preview (1).png') }}" alt="">
+            Cada material cuenta.
+          </div>
+        </aside>
+
+        <section class="form-card" aria-labelledby="form-title">
+          <div class="form-card__heading">
+            <span class="step-tag">Empezamos</span>
+            <h2 id="form-title">Un poco sobre vos</h2>
+            <p>Completá estos datos para encontrar puntos de reciclaje.</p>
+          </div>
+
+          {% if error %}
+          <p class="form-error" role="alert"><span aria-hidden="true">!</span>{{ error }}</p>
+          {% endif %}
+
+          <form action="{{ url_for('index') }}" method="post" class="form">
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Tu nombre</label>
+                <input type="text" name="name" id="name" placeholder="Ej. Martina"
+                       autocomplete="name"
+                       value="{{ form_data.get('name', '') if form_data else '' }}" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="city">
+                  <img class="field__icon" src="{{ url_for('static', filename='img/home.svg') }}" alt="">
+                  Tu ciudad
+                </label>
+                <input type="text" name="city" id="city" placeholder="Ej. Córdoba"
+                       autocomplete="address-level2"
+                       value="{{ form_data.get('city', '') if form_data else '' }}" required>
+              </div>
+            </div>
+
+            <fieldset class="field fieldset">
+              <legend>¿Qué residuos generás?</legend>
+              <p class="field__hint">Podés elegir más de uno.</p>
+              <div class="waste-grid">
+                {% for value, label in waste_types.items() %}
+                <label class="select-card">
+                  <input type="checkbox" name="waste_types" value="{{ value }}"
+                         {% if selected_waste_types and value in selected_waste_types %}checked{% endif %}>
+                  <span class="select-card__check" aria-hidden="true"></span>
+                  {% if value == 'pilas' %}
+                  <img class="select-card__icon" src="{{ url_for('static', filename='img/battery.svg') }}" alt="">
+                  {% elif value == 'electronicos' %}
+                  <img class="select-card__icon" src="{{ url_for('static', filename='img/light.svg') }}" alt="">
+                  {% endif %}
+                  <span>{{ label }}</span>
+                </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <fieldset class="field fieldset">
+              <legend>¿Te gustaría reciclar?</legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="wants_to_recycle" value="si"
+                         {% if form_data and form_data.get('wants_to_recycle') == 'si' %}checked{% endif %} required>
+                  <img class="choice-card__image" src="{{ url_for('static', filename='img/planet_good.svg') }}" alt="">
+                  <span><strong>Sí, quiero</strong><small>Estoy listo para empezar</small></span>
+                  <span class="choice-card__radio" aria-hidden="true"></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="wants_to_recycle" value="no"
+                         {% if form_data and form_data.get('wants_to_recycle') == 'no' %}checked{% endif %}>
+                  <img class="choice-card__image" src="{{ url_for('static', filename='img/planet_medium.svg') }}" alt="">
+                  <span><strong>Todavía no</strong><small>Quiero conocer más</small></span>
+                  <span class="choice-card__radio" aria-hidden="true"></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form__actions">
+              <button class="button" type="submit">
+                Encontrar puntos <span aria-hidden="true">→</span>
+              </button>
+              <span class="form__privacy"><span aria-hidden="true">✦</span> Tu búsqueda empieza con un pequeño gesto.</span>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>ReciclaYA</span>
+      <span>Separar hoy. Cuidar el mañana.</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c2d">
+  <title>Puntos de reciclaje | ReciclaYA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="ReciclaYA, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/ecologico.png') }}" alt="">
+        </span>
+        <span class="brand__name">Recicla<span>YA</span></span>
+      </a>
+      <span class="topbar__note"><span class="status-dot"></span> Un cambio empieza con vos</span>
+    </header>
+
+    <main class="results-page">
+      <section class="results-heading">
+        <p class="eyebrow eyebrow--dark"><span class="eyebrow__line"></span> Tu búsqueda está lista</p>
+        <h1>Encontrá dónde reciclar<br>en <span>{{ city }}</span></h1>
+        <p>Buscá basureros y puntos de reciclaje en el mapa de tu ciudad.</p>
+      </section>
+
+      <div class="results-layout">
+        <section class="results-main" aria-labelledby="points-title">
+          <div class="results-main__heading">
+            <div>
+              <span class="step-tag">Google Maps</span>
+              <h2 id="points-title">Lugares encontrados</h2>
+            </div>
+            {% if not places_error %}
+            <span class="results-count">{{ places | length }} lugares</span>
+            {% endif %}
+          </div>
+
+          {% if places_error %}
+          <div class="notice notice--error" role="alert">
+            <img class="notice__image" src="{{ url_for('static', filename='img/planet_bad.svg') }}" alt="">
+            <div>
+              <h3>No pudimos cargar los lugares</h3>
+              <p>{{ places_error }}</p>
+            </div>
+          </div>
+          {% elif places %}
+          <ol class="google-place-list">
+            {% for place in places %}
+            <li class="google-place-card">
+              <span class="point-card__number">{{ "%02d" | format(loop.index) }}</span>
+              <div class="google-place-card__body">
+                <h3>{{ place.name }}</h3>
+                <p class="google-place-card__address">{{ place.address }}</p>
+                {% if place.latitude is not none and place.longitude is not none %}
+                <p class="google-place-card__coordinates">Ubicación: {{ place.latitude }}, {{ place.longitude }}</p>
+                {% endif %}
+                <div class="google-place-card__description">
+                  <div class="google-place-card__description-label">
+                    <img src="{{ url_for('static', filename='img/mensaje.png') }}" alt="">
+                    <span>Descripción de Google Maps</span>
+                  </div>
+                  <p>{{ place.description or "Google Maps no ofrece una descripción para este lugar." }}</p>
+                </div>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+          {% else %}
+          <div class="notice notice--empty">
+            <img class="notice__image" src="{{ url_for('static', filename='img/planet_bad.svg') }}" alt="">
+            <div>
+              <h3>No encontramos lugares</h3>
+              <p>Google Places no devolvió resultados para basureros y puntos de reciclaje en {{ city }}.</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="data-note">
+            <span aria-hidden="true">✦</span>
+            <p>Resultados de Google Maps; pueden no incluir todos los puntos de la ciudad. Confirmá qué materiales recibe cada lugar.</p>
+          </div>
+          <div class="google-attribution" translate="no">Google Maps</div>
+        </section>
+
+        <aside class="search-summary">
+          <div class="search-summary__top">
+            <span class="summary-icon" aria-hidden="true">
+              <img src="{{ url_for('static', filename='img/ecologico.png') }}" alt="">
+            </span>
+            <div>
+              <span class="step-tag">Tu búsqueda</span>
+              <h2>Un buen comienzo, {{ name }}</h2>
+            </div>
+          </div>
+          <dl class="summary-list">
+            <div>
+              <dt>Ciudad</dt>
+              <dd>{{ city }}</dd>
+            </div>
+            <div>
+              <dt>Residuos</dt>
+              <dd>{{ waste_labels | join(", ") }}</dd>
+            </div>
+            <div>
+              <dt>Tu intención</dt>
+              <dd>{{ "Quiero reciclar" if wants_to_recycle == "si" else "Quiero informarme" }}</dd>
+            </div>
+          </dl>
+          <div class="summary-tip">
+            <img src="{{ url_for('static', filename='img/image-removebg-preview (1).png') }}" alt="">
+            <p>Mostramos el nombre, la ubicación y la descripción disponible del lugar en Google Maps.</p>
+          </div>
+          <a class="button button--secondary" href="{{ url_for('index') }}">Nueva búsqueda <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>ReciclaYA</span>
+      <span>Separar hoy. Cuidar el mañana.</span>
+    </footer>
+  </div>
+</body>
+</html>
