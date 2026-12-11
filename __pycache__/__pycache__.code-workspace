@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../api"
+		},
+		{
+			"path": "../assets"
+		},
+		{
+			"path": "../lib"
+		},
+		{
+			"path": "../supabase"
+		},
+		{
+			"path": "../uploads"
+		}
+	]
+}

@@ -1,0 +1,88 @@
+{
+  "content": {},
+  "links": {},
+  "sections": [],
+  "slots": [],
+  "settings": {
+    "logo_url": "/assets/criterio-logo.png",
+    "hero_image_url": "/assets/progreso-profesional.png",
+    "contact_email": "",
+    "contact_phone": "",
+    "contact_whatsapp": "",
+    "theme_background": "#ffffff",
+    "theme_ink": "#1d3348",
+    "theme_text": "#435465",
+    "theme_muted": "#748292",
+    "theme_blue": "#3974d4",
+    "theme_blue_dark": "#285db4",
+    "theme_blue_pale": "#eff5ff",
+    "theme_line": "#e6ebf1"
+  },
+  "plans": [
+    {
+      "id": 1,
+      "code": "START",
+      "name": "CRITERIO START",
+      "tagline": "De una idea a una empresa.",
+      "summary": "Convertí una oportunidad en un proyecto claro, validado y listo para empezar.",
+      "price": "Consultar",
+      "features": [
+        "Modelo de negocio",
+        "Planificación estratégica",
+        "Estructura societaria y fiscal",
+        "Organización inicial",
+        "Presupuesto y flujo de fondos",
+        "Acompañamiento a emprendedores y startups",
+        "Validación de la idea y del producto mínimo (MVP)"
+      ]
+    },
+    {
+      "id": 2,
+      "code": "GROW",
+      "name": "CRITERIO GROW",
+      "tagline": "De empresa en marcha a organización profesionalizada.",
+      "summary": "Ordená la gestión y construí una estructura que no dependa de una sola persona.",
+      "price": "Consultar",
+      "features": [
+        "Planificación y objetivos",
+        "Gestión de personas",
+        "Evaluaciones de desempeño",
+        "KPI y tableros",
+        "ERP y procesos",
+        "Gestión contable e impositiva",
+        "Dirección de proyectos e implementaciones"
+      ]
+    },
+    {
+      "id": 3,
+      "code": "SCALE",
+      "name": "CRITERIO SCALE",
+      "tagline": "De empresa profesionalizada a empresa preparada para escalar.",
+      "summary": "Prepará el negocio para crecer con procesos, información y equipos que acompañen.",
+      "price": "Consultar",
+      "features": [
+        "Control de gestión",
+        "Proyecciones financieras",
+        "Rentabilidad y flujo de caja",
+        "Estructura organizacional",
+        "Indicadores de desempeño",
+        "Oficina de proyectos y hoja de ruta de crecimiento"
+      ]
+    },
+    {
+      "id": 4,
+      "code": "INVEST",
+      "name": "CRITERIO INVEST",
+      "tagline": "Preparación de empresas y proyectos para inversores.",
+      "summary": "Presentá tu oportunidad con información ordenada, supuestos claros y un plan sólido.",
+      "price": "Consultar",
+      "features": [
+        "Business plan",
+        "Proyecciones financieras",
+        "Información contable confiable",
+        "Diagnóstico fiscal y societario",
+        "Presentación de oportunidades de inversión"
+      ]
+    }
+  ]
+}
